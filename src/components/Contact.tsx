@@ -96,6 +96,8 @@ export default function Contact() {
           </Reveal>
         </div>
 
+        <MapSection />
+
         <p className="sr-only">
           Anumz Beauty Salon, {AREA_SHORT}. Call {PHONE_DISPLAY}.
         </p>

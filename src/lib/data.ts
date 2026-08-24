@@ -89,7 +89,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
 
 export const ALL_SERVICE_NAMES = SERVICE_CATEGORIES.flatMap((c) => c.items);
 
-export type GalleryCategory = "All" | "Hair" | "Makeup" | "Skin" | "Nails" | "Salon";
+export type GalleryCategory = "All" | "Bridal" | "Hair" | "Skin" | "Nails";
 
 export type GalleryItem = {
   src: string;
@@ -99,73 +99,32 @@ export type GalleryItem = {
 
 export const GALLERY_FILTERS: GalleryCategory[] = [
   "All",
+  "Bridal",
   "Hair",
-  "Makeup",
   "Skin",
   "Nails",
-  "Salon",
 ];
 
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
+    src: "/images/g-bridal-1.jpg",
+    alt: "South Asian bride's hands adorned with intricate bridal mehndi",
+    category: "Bridal",
+  },
+  {
     src: "/images/g-hair-1.jpg",
-    alt: "Stylist giving a client a smooth blow-dry finish",
+    alt: "Stylist giving a female client a smooth blow-dry finish",
     category: "Hair",
   },
   {
-    src: "/images/g-makeup-1.jpg",
-    alt: "Model with an elegant editorial makeup look",
-    category: "Makeup",
-  },
-  {
-    src: "/images/g-salon-1.jpg",
-    alt: "Styling stations with mirrors inside the salon",
-    category: "Salon",
-  },
-  {
     src: "/images/g-skin-1.jpg",
-    alt: "Client relaxing during a gentle skincare treatment",
+    alt: "Female client relaxing during a gentle skincare treatment",
     category: "Skin",
   },
   {
     src: "/images/g-nails-1.jpg",
-    alt: "Freshly painted manicure in progress",
+    alt: "Elegant manicure being finished on a client's hands",
     category: "Nails",
-  },
-  {
-    src: "/images/g-hair-2.jpg",
-    alt: "Precision hair cutting scissors at work",
-    category: "Hair",
-  },
-  {
-    src: "/images/g-salon-2.jpg",
-    alt: "Calm corner of the salon interior",
-    category: "Salon",
-  },
-  {
-    src: "/images/g-makeup-2.jpg",
-    alt: "Curated makeup palette and brushes on a vanity",
-    category: "Makeup",
-  },
-  {
-    src: "/images/g-skin-2.jpg",
-    alt: "Warm spa setting prepared for a facial treatment",
-    category: "Skin",
-  },
-  {
-    src: "/images/g-hair-3.jpg",
-    alt: "Detailed braiding and hair styling in progress",
-    category: "Hair",
-  },
-  {
-    src: "/images/g-nails-2.jpg",
-    alt: "Nail polish shades arranged for a manicure session",
-    category: "Nails",
-  },
-  {
-    src: "/images/g-salon-3.jpg",
-    alt: "Modern styling chair and soft lighting in the salon",
-    category: "Salon",
   },
 ];
 

@@ -1,12 +1,43 @@
 "use client";
 
+import { useLayoutEffect, useRef, useSyncExternalStore } from "react";
 import { Clock } from "lucide-react";
 import Reveal from "./Reveal";
 import { PHONE_DISPLAY, PHONE_TEL, WEEK_SCHEDULE } from "@/lib/data";
+import { gsap, initGsap, prefersReducedMotion } from "@/lib/gsap";
+
+const noopSubscribe = () => () => {};
 
 export default function OpeningHours() {
-  // Monday-first index: Mon=0 … Sun=6
-  const todayIndex = (new Date().getDay() + 6) % 7;
+  const listRef = useRef<HTMLUListElement>(null);
+
+  // Client-only value; -1 during SSR so no day is pre-highlighted.
+  const todayIndex = useSyncExternalStore(
+    noopSubscribe,
+    () => (new Date().getDay() + 6) % 7,
+    () => -1
+  );
+
+  useLayoutEffect(() => {
+    initGsap();
+    if (prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".hours-row",
+        { autoAlpha: 0, y: 22 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.7,
+          ease: "power3.out",
+          stagger: 0.06,
+          scrollTrigger: { trigger: listRef.current, start: "top 85%", once: true },
+        }
+      );
+    }, listRef);
+    return () => ctx.revert();
+  }, []);
 
   return (
     <section id="hours" className="scroll-mt-24 bg-charcoal py-24 text-ivory md:py-32">
@@ -36,14 +67,17 @@ export default function OpeningHours() {
         </div>
 
         <div className="lg:col-span-6 lg:col-start-7">
-          <ul className="divide-y divide-ivory/10 border-y border-ivory/10">
+          <ul
+            ref={listRef}
+            className="divide-y divide-ivory/10 border-y border-ivory/10"
+          >
             {WEEK_SCHEDULE.map((entry, i) => {
               const isToday = i === todayIndex;
               return (
                 <li
                   key={entry.day}
                   aria-current={isToday ? "date" : undefined}
-                  className={`flex items-start justify-between gap-x-8 gap-y-2 px-3 py-4 transition-colors sm:flex-row sm:items-center sm:px-4 ${
+                  className={`hours-row flex items-start justify-between gap-x-8 gap-y-2 px-3 py-4 transition-colors sm:flex-row sm:items-center sm:px-4 ${
                     isToday
                       ? "border-l-2 border-l-rose bg-ivory/[0.06]"
                       : "border-l-2 border-l-transparent"

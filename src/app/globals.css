@@ -105,6 +105,12 @@ body {
 .btn:active {
   transform: scale(0.97);
 }
+.btn svg {
+  transition: transform 0.35s var(--ease-luxe);
+}
+.btn:hover svg {
+  transform: translateX(2px);
+}
 
 .btn-dark {
   background-color: var(--color-charcoal);
@@ -214,6 +220,15 @@ body {
 }
 .zoom-img:hover img {
   transform: scale(1.06);
+}
+
+/* ---------- form focus polish ---------- */
+
+.field-label {
+  transition: color 0.3s var(--ease-luxe);
+}
+.field:focus-within .field-label {
+  color: var(--color-mocha);
 }
 
 /* ---------- reduced motion ---------- */

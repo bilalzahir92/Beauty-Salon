@@ -1,4 +1,5 @@
 import { Clock, MapPin, Phone } from "lucide-react";
+import Reveal from "./Reveal";
 import {
   AREA_SHORT,
   BUSINESS_NAME,
@@ -10,7 +11,8 @@ import {
 export default function Footer() {
   return (
     <footer className="bg-charcoal pt-20 pb-10 text-cream">
-      <div className="container-x">
+      <Reveal>
+        <div className="container-x">
         <div className="grid gap-12 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-5">
             <a href="#home" className="inline-flex flex-col leading-none text-ivory">
@@ -79,7 +81,8 @@ export default function Footer() {
           <p>© 2026 {BUSINESS_NAME}. All rights reserved.</p>
           <p className="font-serif italic">Crafted with care in Karachi</p>
         </div>
-      </div>
+        </div>
+      </Reveal>
     </footer>
   );
 }

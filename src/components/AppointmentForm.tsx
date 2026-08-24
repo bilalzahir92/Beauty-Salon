@@ -108,7 +108,7 @@ export default function AppointmentForm() {
     }`;
 
   const labelClass =
-    "block text-[10px] font-semibold tracking-[0.26em] text-taupe uppercase";
+    "field-label block text-[10px] font-semibold tracking-[0.26em] text-taupe uppercase";
 
   return (
     <form
@@ -119,7 +119,7 @@ export default function AppointmentForm() {
       className="rounded-sm border border-sand bg-white/70 p-7 sm:p-10"
     >
       <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
-        <div>
+        <div className="field">
           <label htmlFor="af-name" className={labelClass}>
             Name
           </label>
@@ -142,7 +142,7 @@ export default function AppointmentForm() {
           )}
         </div>
 
-        <div>
+        <div className="field">
           <label htmlFor="af-phone" className={labelClass}>
             Phone Number
           </label>
@@ -166,7 +166,7 @@ export default function AppointmentForm() {
           )}
         </div>
 
-        <div className="sm:col-span-2">
+        <div className="field sm:col-span-2">
           <label htmlFor="af-service" className={labelClass}>
             Service
           </label>
@@ -195,7 +195,7 @@ export default function AppointmentForm() {
           )}
         </div>
 
-        <div>
+        <div className="field">
           <label htmlFor="af-date" className={labelClass}>
             Preferred Date
           </label>
@@ -217,7 +217,7 @@ export default function AppointmentForm() {
           )}
         </div>
 
-        <div>
+        <div className="field">
           <label htmlFor="af-time" className={labelClass}>
             Preferred Time
           </label>
@@ -246,7 +246,7 @@ export default function AppointmentForm() {
           )}
         </div>
 
-        <div className="sm:col-span-2">
+        <div className="field sm:col-span-2">
           <label htmlFor="af-message" className={labelClass}>
             Message <span className="normal-case opacity-70">(optional)</span>
           </label>
