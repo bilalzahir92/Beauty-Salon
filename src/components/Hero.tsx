@@ -5,6 +5,7 @@ import { useLayoutEffect, useRef } from "react";
 import { MapPin, Phone } from "lucide-react";
 import { AREA_SHORT, PHONE_DISPLAY, PHONE_TEL } from "@/lib/data";
 import { gsap, initGsap, prefersReducedMotion } from "@/lib/gsap";
+import { SPLASH_EXIT_EVENT } from "@/components/SplashScreen";
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -14,9 +15,23 @@ export default function Hero() {
     initGsap();
     if (prefersReducedMotion()) return;
 
+    let began = false;
+    let fallbackTimer: number | undefined;
+    const begin = () => {
+      if (began) return;
+      began = true;
+      window.clearTimeout(fallbackTimer);
+      window.removeEventListener(SPLASH_EXIT_EVENT, begin);
+      tl.play();
+      imgSettle.play();
+    };
+
+    let tl: gsap.core.Timeline;
+    let imgSettle: gsap.core.Tween;
+
     const ctx = gsap.context(() => {
-      // Load choreography
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" }, delay: 0.15 });
+      // Entrance choreography — built paused, released when the splash hands over.
+      tl = gsap.timeline({ defaults: { ease: "power3.out" }, paused: true });
       tl.fromTo(
         ".hero-eyebrow",
         { autoAlpha: 0, y: 22 },
@@ -43,14 +58,14 @@ export default function Hero() {
         .fromTo(".hero-meta", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.9 }, "-=0.35")
         .fromTo(".hero-cue", { autoAlpha: 0 }, { autoAlpha: 1, duration: 1 }, "-=0.4");
 
-      // Cinematic image settle on load …
-      gsap.fromTo(
+      // Cinematic image settle on reveal …
+      imgSettle = gsap.fromTo(
         imgRef.current,
         { scale: 1.16 },
-        { scale: 1.07, duration: 2.4, ease: "power2.out" }
+        { scale: 1.07, duration: 2.4, ease: "power2.out", paused: true }
       );
 
-      // … then a slow scrubbed parallax while scrolling away.
+      // … plus a slow scrubbed parallax while scrolling away (independent of splash).
       gsap.fromTo(
         imgRef.current,
         { yPercent: -5 },
@@ -67,7 +82,24 @@ export default function Hero() {
       );
     }, sectionRef);
 
-    return () => ctx.revert();
+    const splashEl =
+      typeof document !== "undefined" ? document.getElementById("splash") : null;
+    const splashStillUp =
+      !!splashEl && getComputedStyle(splashEl).display !== "none";
+
+    if (splashStillUp) {
+      window.addEventListener(SPLASH_EXIT_EVENT, begin);
+      // Safety net: never leave the hero hidden if the event never arrives.
+      fallbackTimer = window.setTimeout(begin, 2400);
+    } else {
+      begin();
+    }
+
+    return () => {
+      window.clearTimeout(fallbackTimer);
+      window.removeEventListener(SPLASH_EXIT_EVENT, begin);
+      ctx.revert();
+    };
   }, []);
 
   return (
@@ -119,10 +151,14 @@ export default function Hero() {
         </div>
 
         <div className="hero-meta mt-16 flex flex-wrap items-center gap-x-10 gap-y-3 border-t border-ivory/20 pt-6 text-[13px] tracking-wide text-cream/85 md:text-sm">
-          <span className="inline-flex items-center gap-2">
+          <a
+            href="#location-map"
+            aria-label={`View our location on the map — ${AREA_SHORT}`}
+            className="inline-flex items-center gap-2 transition-colors duration-300 hover:text-ivory"
+          >
             <MapPin size={15} strokeWidth={1.5} className="text-nude" />
             {AREA_SHORT}
-          </span>
+          </a>
           <a
             href={PHONE_TEL}
             className="inline-flex items-center gap-2 transition-colors hover:text-ivory"

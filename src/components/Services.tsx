@@ -14,7 +14,7 @@ const SPANS = [
   "md:col-span-5 min-h-[260px]",
   "md:col-span-5 min-h-[260px]",
   "md:col-span-4 min-h-[280px]",
-  "md:col-span-8 min-h-[280px]",
+  "sm:col-span-2 md:col-span-8 min-h-[280px]",
 ];
 
 export default function Services() {

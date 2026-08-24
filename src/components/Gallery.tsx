@@ -35,7 +35,10 @@ export default function Gallery() {
   /* ---- scroll reveal for the initially rendered grid ---- */
   useLayoutEffect(() => {
     initGsap();
-    if (prefersReducedMotion()) return;
+    if (prefersReducedMotion()) {
+      // CSS keeps .g-item visible in this mode; nothing to animate.
+      return;
+    }
 
     const ctx = gsap.context(() => {
       const figures = gsap.utils.toArray<HTMLElement>(".g-item");
@@ -160,7 +163,7 @@ export default function Gallery() {
         <div
           ref={gridRef}
           aria-live="polite"
-          className="mt-12 columns-2 gap-4 sm:gap-5 lg:columns-3 xl:columns-4"
+          className="mt-12 columns-2 gap-4 sm:gap-5 lg:columns-2 xl:columns-4"
         >
           {items.map((item, index) => (
             <figure

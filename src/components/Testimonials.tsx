@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useLayoutEffect, useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Star } from "lucide-react";
+import { useLayoutEffect, useRef } from "react";
+import { Star } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 import Reveal from "./Reveal";
 import { TESTIMONIALS } from "@/lib/data";
@@ -39,28 +39,65 @@ function GoogleG({ size = 14 }: { size?: number }) {
 }
 
 export default function Testimonials() {
-  const scrollerRef = useRef<HTMLDivElement>(null);
-  const [canPrev, setCanPrev] = useState(false);
-  const [canNext, setCanNext] = useState(true);
+  const sectionRef = useRef<HTMLElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const tweenRef = useRef<gsap.core.Tween | null>(null);
+  const inViewRef = useRef(false);
 
-  const updateArrows = useCallback(() => {
-    const el = scrollerRef.current;
-    if (!el) return;
-    setCanPrev(el.scrollLeft > 8);
-    setCanNext(el.scrollLeft < el.scrollWidth - el.clientWidth - 8);
-  }, []);
-
-  useEffect(() => {
-    updateArrows();
-    window.addEventListener("resize", updateArrows);
-    return () => window.removeEventListener("resize", updateArrows);
-  }, [updateArrows]);
+  const resume = () => {
+    if (inViewRef.current) tweenRef.current?.play();
+  };
 
   useLayoutEffect(() => {
     initGsap();
-    if (prefersReducedMotion()) return;
+    const reduced = prefersReducedMotion();
 
     const ctx = gsap.context(() => {
+      // Reduced motion: one static, manually swipeable row of the four
+      // genuine reviews — the duplicated loop copy is removed entirely.
+      if (reduced || !trackRef.current || !viewportRef.current) {
+        const vp = viewportRef.current;
+        if (vp) {
+          vp.style.overflowX = "auto"; // restore native swipe for accessibility
+          vp.querySelectorAll("[data-marquee-clone]").forEach((c) => {
+            (c as HTMLElement).style.display = "none";
+          });
+        }
+        return;
+      }
+
+      const viewport = viewportRef.current;
+      const track = trackRef.current;
+
+      // Marquee owns overflow; native scrolling is disabled in this mode.
+      viewport.style.overflow = "hidden";
+
+      // Gentle right → left drift. The track holds two identical halves and
+      // every card carries its trailing margin, so -50% wraps seamlessly
+      // with no jump or reset.
+      const halfWidth = track.scrollWidth / 2;
+      const duration = Math.max(22, halfWidth / 42);
+      tweenRef.current = gsap.to(track, {
+        xPercent: -50,
+        ease: "none",
+        duration,
+        repeat: -1,
+      });
+
+      // Only move while the section is actually on screen.
+      ScrollTrigger.create({
+        trigger: sectionRef.current,
+        start: "top bottom",
+        end: "bottom top",
+        onToggle: (self) => {
+          inViewRef.current = self.isActive;
+          if (self.isActive) tweenRef.current?.play();
+          else tweenRef.current?.pause();
+        },
+      });
+
+      // Entrance choreography (unchanged): cards rise in, stars pop.
       const cards = gsap.utils.toArray<HTMLElement>(".t-card");
       gsap.set(cards, { autoAlpha: 0, y: 36 });
       ScrollTrigger.batch(cards, {
@@ -93,108 +130,101 @@ export default function Testimonials() {
           );
         },
       });
-    }, scrollerRef);
-    return () => ctx.revert();
+    }, sectionRef);
+
+    return () => {
+      tweenRef.current = null;
+      ctx.revert();
+    };
   }, []);
 
-  const scrollByCard = (dir: 1 | -1) => {
-    const el = scrollerRef.current;
-    if (!el) return;
-    const card = el.querySelector<HTMLElement>("[data-card]");
-    const amount = card ? card.offsetWidth + 24 : el.clientWidth * 0.8;
-    el.scrollBy({ left: dir * amount, behavior: "smooth" });
-  };
+  const renderCards = TESTIMONIALS.map((t) => (
+    <article
+      key={t.name}
+      data-card
+      className="t-card mr-6 flex w-[85vw] max-w-[420px] shrink-0 snap-start flex-col justify-between rounded-sm border border-sand bg-white/60 p-7 transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-1.5 hover:shadow-[0_28px_50px_-28px_rgba(38,33,29,0.35)] sm:w-[42vw] sm:max-w-none sm:p-9 lg:w-[30vw] lg:max-w-[440px]"
+    >
+      <div>
+        <div className="flex gap-1" aria-label={`Rated ${t.rating} out of 5`}>
+          {Array.from({ length: t.rating }).map((_, i) => (
+            <Star
+              key={i}
+              size={13}
+              className="fill-taupe text-taupe"
+              aria-hidden="true"
+            />
+          ))}
+        </div>
+        <blockquote className="mt-6 font-serif text-[1.35rem] leading-[1.45] font-light text-espresso italic">
+          &ldquo;{t.quote}&rdquo;
+        </blockquote>
+      </div>
+      <footer className="mt-8 flex items-center gap-4 border-t border-sand pt-6">
+        <span
+          aria-hidden="true"
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-sand font-serif text-base font-medium text-mocha"
+        >
+          {t.name.charAt(0)}
+        </span>
+        <span>
+          <span className="block text-sm font-semibold tracking-wide text-charcoal">
+            {t.name}
+          </span>
+          <span className="mt-1.5 flex items-center gap-1.5 text-[10px] font-medium tracking-[0.22em] text-taupe uppercase">
+            <GoogleG size={13} />
+            {t.source}
+          </span>
+        </span>
+      </footer>
+    </article>
+  ));
 
   return (
-    <section id="reviews" className="scroll-mt-24 bg-ivory py-24 md:py-32">
+    <section id="reviews" ref={sectionRef} className="scroll-mt-24 bg-ivory py-24 md:py-32">
       <div className="container-x">
-        <div className="flex flex-wrap items-end justify-between gap-8">
-          <SectionHeading
-            eyebrow="Kind Words"
-            title={
-              <>
-                What Our <em className="font-light text-mocha italic">Clients Say</em>
-              </>
-            }
-          />
-          <Reveal delay={0.15}>
-            <div className="flex gap-3 pb-1">
-              <button
-                type="button"
-                onClick={() => scrollByCard(-1)}
-                disabled={!canPrev}
-                aria-label="Previous reviews"
-                className="grid h-12 w-12 place-items-center rounded-full border border-charcoal/25 text-charcoal transition-all hover:bg-charcoal hover:text-ivory disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-charcoal"
-              >
-                <ChevronLeft size={20} strokeWidth={1.5} />
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollByCard(1)}
-                disabled={!canNext}
-                aria-label="Next reviews"
-                className="grid h-12 w-12 place-items-center rounded-full border border-charcoal/25 text-charcoal transition-all hover:bg-charcoal hover:text-ivory disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-charcoal"
-              >
-                <ChevronRight size={20} strokeWidth={1.5} />
-              </button>
-            </div>
-          </Reveal>
-        </div>
+        <SectionHeading
+          eyebrow="Kind Words"
+          title={
+            <>
+              What Our <em className="font-light text-mocha italic">Clients Say</em>
+            </>
+          }
+        />
 
-        <Reveal delay={0.2}>
+        <Reveal delay={0.15}>
           <p className="mt-4 text-xs tracking-wide text-taupe italic md:text-sm">
             Genuine reviews from our Google listing.
           </p>
         </Reveal>
 
-        <div
-          ref={scrollerRef}
-          onScroll={updateArrows}
-          className="scrollbar-hide -mx-5 mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12"
-          tabIndex={0}
-          aria-label="Client testimonials carousel"
-        >
-            {TESTIMONIALS.map((t) => (
-              <article
-                key={t.name}
-                data-card
-                className="t-card flex w-[85vw] max-w-[420px] shrink-0 snap-start flex-col justify-between rounded-sm border border-sand bg-white/60 p-7 transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-1.5 hover:shadow-[0_28px_50px_-28px_rgba(38,33,29,0.35)] sm:w-[calc((100%-1.5rem)/2)] sm:max-w-none sm:p-9 lg:w-[calc((100%-3rem)/3)]"
-              >
-                <div>
-                  <div className="flex gap-1" aria-label={`Rated ${t.rating} out of 5`}>
-                    {Array.from({ length: t.rating }).map((_, i) => (
-                      <Star
-                        key={i}
-                        size={13}
-                        className="fill-taupe text-taupe"
-                        aria-hidden="true"
-                      />
-                    ))}
-                  </div>
-                  <blockquote className="mt-6 font-serif text-[1.35rem] leading-[1.45] font-light text-espresso italic">
-                    &ldquo;{t.quote}&rdquo;
-                  </blockquote>
-                </div>
-                <footer className="mt-8 flex items-center gap-4 border-t border-sand pt-6">
-                  <span
-                    aria-hidden="true"
-                    className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-sand font-serif text-base font-medium text-mocha"
-                  >
-                    {t.name.charAt(0)}
-                  </span>
-                  <span>
-                    <span className="block text-sm font-semibold tracking-wide text-charcoal">
-                      {t.name}
-                    </span>
-                    <span className="mt-1.5 flex items-center gap-1.5 text-[10px] font-medium tracking-[0.22em] text-taupe uppercase">
-                      <GoogleG size={13} />
-                      {t.source}
-                    </span>
-                  </span>
-                </footer>
-              </article>
-            ))}
-        </div>
+        <Reveal delay={0.2}>
+          <div
+            ref={viewportRef}
+            onMouseEnter={() => tweenRef.current?.pause()}
+            onMouseLeave={resume}
+            onFocusCapture={() => tweenRef.current?.pause()}
+            onBlurCapture={resume}
+            className="scrollbar-hide relative mt-10 overflow-x-hidden pb-4"
+            aria-label="Client testimonials carousel"
+          >
+            <div ref={trackRef} className="flex w-max">
+              <div className="flex">{renderCards}</div>
+              <div className="flex" data-marquee-clone aria-hidden="true">
+                {renderCards}
+              </div>
+            </div>
+
+            {/* Soft ivory edge fades — cards dissolve instead of hard-clipping. */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-ivory to-transparent sm:w-16"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-ivory to-transparent sm:w-16"
+            />
+          </div>
+        </Reveal>
       </div>
     </section>
   );

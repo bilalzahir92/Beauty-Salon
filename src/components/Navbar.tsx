@@ -111,9 +111,13 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <a href="#contact" className="btn btn-dark hidden px-6! py-3! lg:inline-flex">
-              Book Appointment
-            </a>
+            {/* Wrapper owns visibility: the unlayered .btn display rule would
+                otherwise override the layered `hidden` utility. */}
+            <span className="hidden lg:block">
+              <a href="#contact" className="btn btn-dark px-6! py-3!">
+                Book Appointment
+              </a>
+            </span>
             <button
               ref={burgerRef}
               type="button"

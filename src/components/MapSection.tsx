@@ -32,7 +32,7 @@ export default function MapSection() {
   }, []);
 
   return (
-    <div className="mt-16 lg:mt-20">
+    <div id="location-map" className="mt-16 scroll-mt-28 lg:mt-20">
       <Reveal>
         <p className="eyebrow justify-center text-taupe">Find Us</p>
       </Reveal>

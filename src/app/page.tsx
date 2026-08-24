@@ -1,4 +1,5 @@
 import Navbar from "@/components/Navbar";
+import SplashScreen from "@/components/SplashScreen";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Services from "@/components/Services";
@@ -17,6 +18,7 @@ import { MotionConfig } from "framer-motion";
 export default function Home() {
   return (
     <MotionConfig reducedMotion="user">
+      <SplashScreen />
       <Navbar />
       <main id="main">
         <Hero />

@@ -108,7 +108,7 @@ export const GALLERY_FILTERS: GalleryCategory[] = [
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
     src: "/images/g-bridal-1.jpg",
-    alt: "South Asian bride's hands adorned with intricate bridal mehndi",
+    alt: "Intricate bridal mehndi artistry for a Pakistani bride",
     category: "Bridal",
   },
   {
@@ -123,7 +123,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     src: "/images/g-nails-1.jpg",
-    alt: "Elegant manicure being finished on a client's hands",
+    alt: "Fresh manicure being finished with care",
     category: "Nails",
   },
 ];

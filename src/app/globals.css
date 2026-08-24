@@ -231,6 +231,20 @@ body {
   color: var(--color-mocha);
 }
 
+/* ---------- gallery LCP guard ----------
+   Below-the-fold figures must never paint before their scroll reveal,
+   so they are excluded from Largest Contentful Paint consideration.
+   GSAP's reveal tweens flip visibility back on (autoAlpha); the
+   prefers-reduced-motion path in Gallery.tsx reveals them directly. */
+.g-item {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .g-item {
+    visibility: visible;
+  }
+}
+
 /* ---------- reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {

@@ -40,7 +40,7 @@ src/
 
 Everything the salon may want to change lives in **`src/lib/data.ts`**:
 
-- Phone number (`03312331033`) — used by every call button and the `tel:` links
+- Phone number — used by every call button and the `tel:` links
 - Address & Google Maps "Get Directions" link
 - Service categories and their sub-services
 - Opening hours (preserved exactly as provided, including "Hours might differ" notes)
@@ -58,8 +58,8 @@ appointment is actually booked**. To go live, open
 (a Next.js Route Handler, Formspree, Resend, etc.), then replace the demo
 notice with a real confirmation state.
 
-The testimonials section also uses clearly labelled sample content; swap in
-genuine client reviews in `src/lib/data.ts`.
+The testimonials section uses genuine Google reviews stored in
+`src/lib/data.ts`.
 
 ## Deployment notes
 
