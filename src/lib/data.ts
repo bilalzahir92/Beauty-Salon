@@ -14,9 +14,12 @@ export const ADDRESS_FULL =
 
 export const AREA_SHORT = "Gulshan-e-Kaneez Fatima, Karachi";
 
-export const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-  `${BUSINESS_NAME}, ${ADDRESS_FULL}`
-)}`;
+/** Exact Google Maps location link provided by the business. */
+export const MAPS_URL = "https://maps.app.goo.gl/Lqm1UzRqVRPhokbY9";
+
+/** Keyless Google Maps embed centred on the business's exact coordinates. */
+export const MAPS_EMBED_SRC =
+  "https://www.google.com/maps?q=24.9549813,67.1121794&z=16&output=embed";
 
 export const NAV_LINKS = [
   { label: "Home", href: "#home" },
@@ -170,43 +173,41 @@ export type Testimonial = {
   name: string;
   quote: string;
   rating: number;
+  source: string;
 };
 
 /**
- * SAMPLE / DEMO testimonials.
- * These are clearly labelled in the UI as sample content and must be replaced
- * with genuine client reviews before going live.
+ * Genuine review excerpts from Anumz Beauty Salon's Google listing.
+ * Reviewer names are shown exactly as supplied; do not invent reviews.
  */
 export const TESTIMONIALS: Testimonial[] = [
   {
-    name: "A. K.",
+    name: "Aqsa Yaqoob",
     quote:
-      "Beautiful experience, professional service and such a relaxing atmosphere. I left feeling completely refreshed.",
+      "I got a facial from Ayesha, which was up to the mark perfectly relaxing massage which made me relax from the core.",
     rating: 5,
+    source: "Google Review",
   },
   {
-    name: "S. M.",
+    name: "Syeda Areeba",
     quote:
-      "The team took time to understand exactly what I wanted. My hair has never felt healthier or looked better.",
+      "I had been here for my mayon makeup for the first time. And O My God!! What a magic they had done. Middhat and Nehal had done really amazing job.",
     rating: 5,
+    source: "Google Review",
   },
   {
-    name: "F. H.",
+    name: "Asra Khan",
     quote:
-      "From the warm welcome to the finishing touches, everything felt personal and carefully done.",
+      "I went there with my sister for hair dye and Balayage. My experience was extremely good and the staff is very friendly and cooperative too. Shoutout to Ayesha, she's very kind.",
     rating: 5,
+    source: "Google Review",
   },
   {
-    name: "R. J.",
+    name: "Rahma Baig",
     quote:
-      "A calm, clean and elegant space. The facial was wonderful and my skin was glowing for days.",
+      "Got my haircut done from Ayesha. She is so good, I love my haircut. She did what I wanted. Also want to appreciate Mehwish, she is so good at waxing and threading.",
     rating: 5,
-  },
-  {
-    name: "H. S.",
-    quote:
-      "Thoughtful, skilled and detail-oriented. It has become my favourite place to slow down and take care of myself.",
-    rating: 5,
+    source: "Google Review",
   },
 ];
 

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { BadgeCheck, Gem, Flower2, UserRoundCheck } from "lucide-react";
 import Reveal from "./Reveal";
+import Parallax from "./Parallax";
 
 const BENEFITS = [
   {
@@ -66,14 +67,16 @@ export default function Experience() {
           </div>
         </div>
 
-        <div className="relative min-h-[380px] sm:min-h-[480px] lg:min-h-full">
-          <Image
-            src="/images/experience.jpg"
-            alt="Warm candlelit salon setting prepared for a relaxing treatment"
-            fill
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover"
-          />
+        <div className="relative min-h-[380px] overflow-hidden sm:min-h-[480px] lg:min-h-full">
+          <Parallax amount={5} className="absolute -inset-y-[7%] inset-x-0">
+            <Image
+              src="/images/experience.jpg"
+              alt="Warm candlelit salon setting prepared for a relaxing treatment"
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover"
+            />
+          </Parallax>
           <div className="absolute inset-0 bg-gradient-to-r from-charcoal/35 to-transparent max-lg:bg-gradient-to-t" />
         </div>
       </div>

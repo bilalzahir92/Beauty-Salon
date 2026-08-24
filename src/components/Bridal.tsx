@@ -1,8 +1,11 @@
 "use client";
 
+import { useLayoutEffect, useRef } from "react";
 import Image from "next/image";
 import Reveal from "./Reveal";
+import Parallax from "./Parallax";
 import { requestService } from "@/lib/utils";
+import { gsap, initGsap, prefersReducedMotion } from "@/lib/gsap";
 
 const INCLUDES = [
   "Bridal makeup that photographs beautifully",
@@ -12,6 +15,40 @@ const INCLUDES = [
 ];
 
 export default function Bridal() {
+  const frameRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    initGsap();
+    const frame = frameRef.current;
+    if (!frame || prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      // Cinematic curtain-style reveal …
+      gsap.fromTo(
+        frame,
+        { clipPath: "inset(14% 9% 14% 9%)" },
+        {
+          clipPath: "inset(0% 0% 0% 0%)",
+          duration: 1.5,
+          ease: "power3.inOut",
+          scrollTrigger: { trigger: frame, start: "top 82%", once: true },
+        }
+      );
+      // … with a slow settle on the photograph itself.
+      gsap.fromTo(
+        frame.querySelector("[data-bridal-photo]"),
+        { scale: 1.22 },
+        {
+          scale: 1.08,
+          duration: 2,
+          ease: "power2.out",
+          scrollTrigger: { trigger: frame, start: "top 82%", once: true },
+        }
+      );
+    }, frame);
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section className="bg-sand py-24 md:py-32">
       <div className="container-x grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
@@ -20,17 +57,25 @@ export default function Bridal() {
             aria-hidden="true"
             className="absolute -top-5 -left-5 hidden h-full w-full border border-taupe/40 md:block"
           />
-          <Reveal className="relative">
-            <div className="zoom-img relative aspect-[4/5] overflow-hidden rounded-sm sm:aspect-[5/4] lg:aspect-[4/5]">
-              <Image
-                src="/images/bridal.jpg"
-                alt="Radiant bride with elegant bridal makeup and veil"
-                fill
-                sizes="(min-width: 1024px) 48vw, 100vw"
-                className="object-cover object-top"
-              />
-            </div>
-          </Reveal>
+          <div
+            ref={frameRef}
+            className="zoom-img relative aspect-[4/5] overflow-hidden rounded-sm will-change-[clip-path] sm:aspect-[5/4] lg:aspect-[4/5]"
+          >
+            <Parallax
+              amount={4}
+              className="absolute -inset-y-[6%] inset-x-0"
+            >
+              <span data-bridal-photo className="absolute inset-0 block">
+                <Image
+                  src="/images/bridal.jpg"
+                  alt="Radiant bride with elegant bridal makeup and veil"
+                  fill
+                  sizes="(min-width: 1024px) 48vw, 100vw"
+                  className="object-cover object-top"
+                />
+              </span>
+            </Parallax>
+          </div>
           <Reveal delay={0.25} className="absolute -bottom-7 left-6 bg-ivory px-7 py-5 shadow-lg sm:left-10">
             <p className="font-serif text-lg italic text-espresso sm:text-xl">
               &ldquo;Your once-in-a-lifetime look deserves undivided attention.&rdquo;

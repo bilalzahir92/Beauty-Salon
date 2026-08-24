@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Plus, X } from "lucide-react";
@@ -11,7 +11,7 @@ import {
   GALLERY_ITEMS,
   type GalleryCategory,
 } from "@/lib/data";
-import { EASE } from "./Reveal";
+import { gsap, ScrollTrigger, initGsap, prefersReducedMotion } from "@/lib/gsap";
 
 const RATIOS = [
   "aspect-[3/4]",
@@ -25,18 +25,66 @@ export default function Gallery() {
   const [filter, setFilter] = useState<GalleryCategory>("All");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-  const items = useMemo(
-    () =>
-      filter === "All"
-        ? GALLERY_ITEMS
-        : GALLERY_ITEMS.filter((item) => item.category === filter),
-    [filter]
-  );
+  const gridRef = useRef<HTMLDivElement>(null);
+  const skipInitialFilterRun = useRef(true);
+  const touchStartX = useRef<number | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+
+  const items = useMemoItems(filter);
+
+  /* ---- scroll reveal for the initially rendered grid ---- */
+  useLayoutEffect(() => {
+    initGsap();
+    if (prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      const figures = gsap.utils.toArray<HTMLElement>(".g-item");
+      gsap.set(figures, { autoAlpha: 0, y: 30 });
+      ScrollTrigger.batch(figures, {
+        start: "top 90%",
+        once: true,
+        onEnter: (batch) =>
+          gsap.to(batch, {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.75,
+            ease: "power3.out",
+            stagger: 0.07,
+            overwrite: true,
+          }),
+      });
+    }, gridRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  /* ---- smooth re-entrance whenever the filter changes ---- */
+  useLayoutEffect(() => {
+    if (skipInitialFilterRun.current) {
+      skipInitialFilterRun.current = false;
+      return;
+    }
+    if (prefersReducedMotion()) return;
+
+    const figures = gridRef.current?.querySelectorAll<HTMLElement>(".g-item");
+    if (!figures?.length) return;
+    gsap.fromTo(
+      figures,
+      { autoAlpha: 0, y: 24 },
+      {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.55,
+        ease: "power2.out",
+        stagger: 0.045,
+        overwrite: true,
+      }
+    );
+  }, [filter]);
 
   const close = useCallback(() => setLightboxIndex(null), []);
   const next = useCallback(
-    () =>
-      setLightboxIndex((i) => (i === null ? i : (i + 1) % items.length)),
+    () => setLightboxIndex((i) => (i === null ? i : (i + 1) % items.length)),
     [items.length]
   );
   const prev = useCallback(
@@ -46,13 +94,6 @@ export default function Gallery() {
       ),
     [items.length]
   );
-
-  // Switching filters closes the lightbox so the index never points
-  // at an image that is no longer visible.
-  const selectFilter = useCallback((cat: GalleryCategory) => {
-    setFilter(cat);
-    setLightboxIndex(null);
-  }, []);
 
   useEffect(() => {
     if (lightboxIndex === null) return;
@@ -71,17 +112,12 @@ export default function Gallery() {
     };
   }, [lightboxIndex, close, next, prev]);
 
-  const touchStartX = useRef<number | null>(null);
-  const closeBtnRef = useRef<HTMLButtonElement>(null);
-
   useEffect(() => {
     if (lightboxIndex !== null) closeBtnRef.current?.focus();
   }, [lightboxIndex]);
 
   const activeItem =
-    lightboxIndex !== null && items[lightboxIndex]
-      ? items[lightboxIndex]
-      : null;
+    lightboxIndex !== null && items[lightboxIndex] ? items[lightboxIndex] : null;
 
   return (
     <section id="gallery" className="scroll-mt-24 bg-cream py-24 md:py-32">
@@ -121,21 +157,15 @@ export default function Gallery() {
           </div>
         </Reveal>
 
-        <motion.div
-          key={filter}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.45 }}
+        <div
+          ref={gridRef}
           aria-live="polite"
           className="mt-12 columns-2 gap-4 sm:gap-5 lg:columns-3 xl:columns-4"
         >
           {items.map((item, index) => (
-            <motion.figure
+            <figure
               key={item.src}
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.05, ease: EASE }}
-              className="mb-4 break-inside-avoid sm:mb-5"
+              className="g-item mb-4 break-inside-avoid sm:mb-5"
             >
               <button
                 type="button"
@@ -166,11 +196,12 @@ export default function Gallery() {
                   {item.category}
                 </span>
               </figcaption>
-            </motion.figure>
+            </figure>
           ))}
-        </motion.div>
+        </div>
       </div>
 
+      {/* Lightbox */}
       <AnimatePresence>
         {activeItem && (
           <motion.div
@@ -266,4 +297,16 @@ export default function Gallery() {
       </AnimatePresence>
     </section>
   );
+
+  /** Switching filters closes the lightbox so the index stays valid. */
+  function selectFilter(cat: GalleryCategory) {
+    setFilter(cat);
+    setLightboxIndex(null);
+  }
+}
+
+function useMemoItems(filter: GalleryCategory) {
+  return filter === "All"
+    ? GALLERY_ITEMS
+    : GALLERY_ITEMS.filter((item) => item.category === filter);
 }

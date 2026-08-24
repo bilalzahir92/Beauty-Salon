@@ -1,11 +1,13 @@
 "use client";
 
+import { useLayoutEffect, useRef } from "react";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 import Reveal from "./Reveal";
 import { SERVICE_CATEGORIES } from "@/lib/data";
 import { requestService } from "@/lib/utils";
+import { gsap, ScrollTrigger, initGsap, prefersReducedMotion } from "@/lib/gsap";
 
 const SPANS = [
   "md:col-span-7 md:row-span-2 min-h-[420px] md:min-h-[560px]",
@@ -16,6 +18,32 @@ const SPANS = [
 ];
 
 export default function Services() {
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    initGsap();
+    if (prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      const cards = gsap.utils.toArray<HTMLElement>("[data-service-card]");
+      gsap.set(cards, { autoAlpha: 0, y: 44 });
+      ScrollTrigger.batch(cards, {
+        start: "top 88%",
+        once: true,
+        onEnter: (batch) =>
+          gsap.to(batch, {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.9,
+            ease: "power3.out",
+            stagger: 0.12,
+            overwrite: true,
+          }),
+      });
+    }, gridRef);
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section id="services" className="scroll-mt-24 bg-cream py-24 md:py-32">
       <div className="container-x">
@@ -38,16 +66,18 @@ export default function Services() {
           </Reveal>
         </div>
 
-        <div className="mt-14 grid auto-rows-min grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-12">
+        <div
+          ref={gridRef}
+          className="mt-14 grid auto-rows-min grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-12"
+        >
           {SERVICE_CATEGORIES.map((category, i) => (
-            <Reveal
-              key={category.id}
-              delay={(i % 3) * 0.08}
-              className={`col-span-1 ${SPANS[i] ?? ""}`}
-            >
+            <div key={category.id} className={`col-span-1 ${SPANS[i] ?? ""}`}>
               <a
                 href="#contact"
-                onClick={() => requestService(category.name === "Beauty Care" ? "Threading" : category.items[0])}
+                data-service-card
+                onClick={() =>
+                  requestService(category.name === "Beauty Care" ? "Threading" : category.items[0])
+                }
                 aria-label={`${category.name} services — request an appointment`}
                 className="group relative block h-full w-full overflow-hidden rounded-sm bg-charcoal focus-visible:outline-2"
               >
@@ -83,7 +113,7 @@ export default function Services() {
                   </span>
                 </span>
               </a>
-            </Reveal>
+            </div>
           ))}
         </div>
       </div>

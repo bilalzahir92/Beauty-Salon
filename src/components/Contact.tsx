@@ -2,6 +2,7 @@ import { Clock, MapPin, Navigation, Phone } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 import Reveal from "./Reveal";
 import AppointmentForm from "./AppointmentForm";
+import MapSection from "./MapSection";
 import {
   ADDRESS_LINES,
   AREA_SHORT,
