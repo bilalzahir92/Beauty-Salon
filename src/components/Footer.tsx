@@ -79,8 +79,13 @@ export default function Footer() {
 
         <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-ivory/10 pt-8 text-xs tracking-wide text-cream/45 sm:flex-row">
           <p>© 2026 {BUSINESS_NAME}. All rights reserved.</p>
-          <p className="font-serif italic">Crafted with care in Karachi</p>
+          <p className="font-serif italic">Crafted with care</p>
         </div>
+
+        <p className="mt-6 text-center text-[11px] leading-relaxed tracking-wide text-cream/40">
+          Demo Website Concept — Business details shown for demonstration
+          purposes.
+        </p>
         </div>
       </Reveal>
     </footer>

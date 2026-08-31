@@ -24,31 +24,31 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Anumz Beauty Salon | Ladies Beauty Salon in Karachi",
+  title: "Anumz Beauty Salon | Ladies Beauty Salon",
   description:
-    "Anumz Beauty Salon offers a refined beauty experience in Gulshan-e-Kaneez Fatima, Karachi, with professional hair, makeup, skincare and beauty services.",
+    "Anumz Beauty Salon offers a refined beauty experience with professional hair, makeup, skincare and beauty services.",
   keywords: [
-    "beauty salon Karachi",
-    "ladies salon Gulshan-e-Kaneez Fatima",
-    "bridal makeup Karachi",
-    "hair styling Karachi",
-    "facial skincare Karachi",
+    "beauty salon",
+    "ladies salon",
+    "bridal makeup",
+    "hair styling",
+    "facial skincare",
     "Anumz Beauty Salon",
   ],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: BUSINESS_NAME,
-    locale: "en_PK",
-    title: "Anumz Beauty Salon | Ladies Beauty Salon in Karachi",
+    locale: "en_AU",
+    title: "Anumz Beauty Salon | Ladies Beauty Salon",
     description:
-      "A refined beauty experience in Gulshan-e-Kaneez Fatima, Karachi — hair, makeup, skincare, nails and bridal beauty services.",
+      "A refined beauty experience — hair, makeup, skincare, nails and bridal beauty services.",
     images: [
       {
         url: "/images/og.jpg",
         width: 1920,
         height: 1280,
-        alt: "Anumz Beauty Salon — beauty artistry in Karachi",
+        alt: "Anumz Beauty Salon — beauty artistry",
       },
     ],
   },
@@ -85,15 +85,14 @@ const jsonLd = {
   "@type": "BeautySalon",
   name: BUSINESS_NAME,
   description:
-    "Ladies beauty salon in Gulshan-e-Kaneez Fatima, Karachi offering hair styling, makeup, skincare, nails and beauty care services.",
+    "Ladies beauty salon offering hair styling, makeup, skincare, nails and beauty care services.",
   telephone: PHONE_DISPLAY,
   address: {
     "@type": "PostalAddress",
-    streetAddress:
-      "Block, Plot A-9, Row-D, 3 Society, Gulshan-e-Kaneez Fatima, Gulzar-e-Hijri Scheme 33",
-    addressLocality: "Karachi",
-    postalCode: "75300",
-    addressCountry: "PK",
+    streetAddress: "123 Example Street",
+    addressLocality: "Melbourne",
+    postalCode: "3000",
+    addressCountry: "AU",
   },
   openingHoursSpecification: [
     toSpec(DAYS, "00:00", "09:00"),

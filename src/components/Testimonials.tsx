@@ -1,42 +1,11 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
-import { Star } from "lucide-react";
+import { Star, Quote } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 import Reveal from "./Reveal";
 import { TESTIMONIALS } from "@/lib/data";
 import { gsap, ScrollTrigger, initGsap, prefersReducedMotion } from "@/lib/gsap";
-
-/** Small multicolour Google "G" used to indicate the review source. */
-function GoogleG({ size = 14 }: { size?: number }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 18 18"
-      aria-hidden="true"
-      focusable="false"
-      className="shrink-0"
-    >
-      <path
-        fill="#4285F4"
-        d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92a8.78 8.78 0 0 0 2.68-6.62z"
-      />
-      <path
-        fill="#34A853"
-        d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86a5.4 5.4 0 0 1-5.05-3.71H.96v2.32A9 9 0 0 0 9 18z"
-      />
-      <path
-        fill="#FBBC05"
-        d="M3.95 10.71a5.41 5.41 0 0 1 0-3.42V4.97H.96a9 9 0 0 0 0 8.06l2.99-2.32z"
-      />
-      <path
-        fill="#EA4335"
-        d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.59A9 9 0 0 0 .96 4.97l2.99 2.32A5.4 5.4 0 0 1 9 3.58z"
-      />
-    </svg>
-  );
-}
 
 export default function Testimonials() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -171,7 +140,7 @@ export default function Testimonials() {
             {t.name}
           </span>
           <span className="mt-1.5 flex items-center gap-1.5 text-[10px] font-medium tracking-[0.22em] text-taupe uppercase">
-            <GoogleG size={13} />
+            <Quote size={12} strokeWidth={1.75} aria-hidden="true" />
             {t.source}
           </span>
         </span>
@@ -193,7 +162,7 @@ export default function Testimonials() {
 
         <Reveal delay={0.15}>
           <p className="mt-4 text-xs tracking-wide text-taupe italic md:text-sm">
-            Genuine reviews from our Google listing.
+            Sample reviews shown for demonstration purposes.
           </p>
         </Reveal>
 

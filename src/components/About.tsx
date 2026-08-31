@@ -30,7 +30,7 @@ export default function About() {
             </div>
           </Reveal>
           <p className="mt-12 hidden text-[11px] font-medium tracking-[0.32em] text-taupe uppercase sm:block">
-            {BUSINESS_NAME} — Karachi
+            {BUSINESS_NAME}
           </p>
         </div>
 

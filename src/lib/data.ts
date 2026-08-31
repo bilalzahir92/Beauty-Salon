@@ -1,25 +1,24 @@
 export const BUSINESS_NAME = "Anumz Beauty Salon";
-export const PHONE_DISPLAY = "03312331033";
-export const PHONE_TEL = "tel:03312331033";
+export const PHONE_DISPLAY = "+92 (555) 012-3456";
+export const PHONE_TEL = "tel:+925550123456";
 
 export const ADDRESS_LINES = [
-  "Block, Plot A-9, Row-D, 3 Society,",
-  "Gulshan-e-Kaneez Fatima,",
-  "Gulzar-e-Hijri Scheme 33,",
-  "Karachi, 75300, Pakistan",
+  "123 Example Street,",
+  "Melbourne VIC 3000,",
+  "Australia",
 ];
 
-export const ADDRESS_FULL =
-  "Block, Plot A-9, Row-D, 3 Society, Gulshan-e-Kaneez Fatima, Gulzar-e-Hijri Scheme 33, Karachi, 75300, Pakistan";
+export const ADDRESS_FULL = "123 Example Street, Melbourne VIC 3000, Australia";
 
-export const AREA_SHORT = "Gulshan-e-Kaneez Fatima, Karachi";
+export const AREA_SHORT = "Melbourne, VIC";
 
-/** Exact Google Maps location link provided by the business. */
-export const MAPS_URL = "https://maps.app.goo.gl/Lqm1UzRqVRPhokbY9";
+/** Fictional demo map link (not the real salon location). */
+export const MAPS_URL =
+  "https://www.google.com/maps?q=123+Example+Street,+Melbourne+VIC+3000,+Australia";
 
-/** Keyless Google Maps embed centred on the business's exact coordinates. */
+/** Keyless Google Maps embed centred on the fictional demo location. */
 export const MAPS_EMBED_SRC =
-  "https://www.google.com/maps?q=24.9549813,67.1121794&z=16&output=embed";
+  "https://www.google.com/maps?q=-37.8136,144.9631&z=16&output=embed";
 
 export const NAV_LINKS = [
   { label: "Home", href: "#home" },
@@ -136,37 +135,38 @@ export type Testimonial = {
 };
 
 /**
- * Genuine review excerpts from Anumz Beauty Salon's Google listing.
- * Reviewer names are shown exactly as supplied; do not invent reviews.
+ * Demo review excerpts for the website concept. Names and quotes are
+ * fictional and written for demonstration purposes only — these are NOT
+ * real customer reviews.
  */
 export const TESTIMONIALS: Testimonial[] = [
   {
-    name: "Aqsa Yaqoob",
+    name: "Sarah M.",
     quote:
-      "I got a facial from Ayesha, which was up to the mark perfectly relaxing massage which made me relax from the core.",
+      "Absolutely loved the experience. The staff was welcoming and the service was excellent.",
     rating: 5,
-    source: "Google Review",
+    source: "Demo Review",
   },
   {
-    name: "Syeda Areeba",
+    name: "Emily R.",
     quote:
-      "I had been here for my mayon makeup for the first time. And O My God!! What a magic they had done. Middhat and Nehal had done really amazing job.",
+      "Beautiful atmosphere and such a relaxing experience. I would definitely visit again.",
     rating: 5,
-    source: "Google Review",
+    source: "Demo Review",
   },
   {
-    name: "Asra Khan",
+    name: "Priya S.",
     quote:
-      "I went there with my sister for hair dye and Balayage. My experience was extremely good and the staff is very friendly and cooperative too. Shoutout to Ayesha, she's very kind.",
+      "The stylist really listened to what I wanted and the results were better than I imagined. Highly recommend.",
     rating: 5,
-    source: "Google Review",
+    source: "Demo Review",
   },
   {
-    name: "Rahma Baig",
+    name: "Olivia T.",
     quote:
-      "Got my haircut done from Ayesha. She is so good, I love my haircut. She did what I wanted. Also want to appreciate Mehwish, she is so good at waxing and threading.",
+      "From the moment I walked in I felt cared for. The bridal makeup was flawless and lasted all day.",
     rating: 5,
-    source: "Google Review",
+    source: "Demo Review",
   },
 ];
 

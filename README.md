@@ -1,7 +1,8 @@
-# Anumz Beauty Salon — Website
+# Anumz Beauty Salon — Website Concept
 
-A premium, fully responsive single-page website for **Anumz Beauty Salon**, a ladies
-beauty salon in Gulshan-e-Kaneez Fatima, Karachi.
+A premium, fully responsive single-page **demo concept** website for an
+Anumz Beauty Salon. All business details (phone, address, map location and
+reviews) are fictional and shown for demonstration purposes only.
 
 ## Stack
 
@@ -40,11 +41,11 @@ src/
 
 Everything the salon may want to change lives in **`src/lib/data.ts`**:
 
-- Phone number — used by every call button and the `tel:` links
-- Address & Google Maps "Get Directions" link
+- Phone number — used by every call button and the `tel:` links (fictional demo number)
+- Fictional demo address & Google Maps "Get Directions" link
 - Service categories and their sub-services
 - Opening hours (preserved exactly as provided, including "Hours might differ" notes)
-- Gallery images/categories and testimonials
+- Gallery images/categories and sample testimonials
 
 Photography lives in `public/images/` (sourced from Unsplash, licensed for
 commercial use without attribution).
@@ -58,10 +59,10 @@ appointment is actually booked**. To go live, open
 (a Next.js Route Handler, Formspree, Resend, etc.), then replace the demo
 notice with a real confirmation state.
 
-The testimonials section uses genuine Google reviews stored in
-`src/lib/data.ts`.
+The testimonials section uses fictional demo reviews stored in
+`src/lib/data.ts` — these are not real customer reviews.
 
 ## Deployment notes
 
-Set `NEXT_PUBLIC_SITE_URL` (e.g. `https://www.anumzbeauty.com`) before building
-so canonical/Open Graph URLs resolve correctly.
+Set `NEXT_PUBLIC_SITE_URL` before building so canonical/Open Graph URLs
+resolve correctly.

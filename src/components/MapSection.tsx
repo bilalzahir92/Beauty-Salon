@@ -3,7 +3,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { Navigation } from "lucide-react";
 import Reveal from "./Reveal";
-import { MAPS_EMBED_SRC, MAPS_URL } from "@/lib/data";
+import { ADDRESS_FULL, MAPS_EMBED_SRC, MAPS_URL } from "@/lib/data";
 import { gsap, initGsap, prefersReducedMotion } from "@/lib/gsap";
 
 export default function MapSection() {
@@ -42,7 +42,7 @@ export default function MapSection() {
         className="mt-8 overflow-hidden rounded-sm border border-sand bg-cream shadow-[0_30px_70px_-40px_rgba(38,33,29,0.4)]"
       >
         <iframe
-          title="Anumz Beauty Salon on Google Maps"
+          title="Demo location on Google Maps"
           src={MAPS_EMBED_SRC}
           loading="lazy"
           allowFullScreen
@@ -54,8 +54,7 @@ export default function MapSection() {
       <Reveal delay={0.15}>
         <div className="mt-7 flex flex-col items-center gap-4 text-center">
           <p className="max-w-md text-sm leading-relaxed tracking-wide text-charcoal/65">
-            Anumz Beauty Salon — Gulshan-e-Kaneez Fatima, Gulzar-e-Hijri Scheme
-            33, Karachi.
+            {ADDRESS_FULL}.
           </p>
           <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="btn btn-outline-dark">
             <Navigation size={14} strokeWidth={1.75} />
